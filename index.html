@@ -147,27 +147,27 @@
 <div class="wrap">
   <header>
     <h1>直角梯形中间线段计算器</h1>
-    <p>高为水平方向，短边在左，长边在右，计算平行于两底的中间线段长度（四舍五入至小数点后 8 位）</p>
+    <p>宽度为水平方向，矮边高度在左，高边高度在右，计算平行于两底的中间线段长度（四舍五入至小数点后 8 位）</p>
   </header>
   <div class="body">
     <div class="panel">
       <div class="field">
-        <label><i class="tag" style="background:#3b82f6"></i>短边 a（左侧垂直边）</label>
+        <label><i class="tag" style="background:#3b82f6"></i>矮边高度 a（左侧垂直边）</label>
         <input type="number" id="short" value="4" step="any">
       </div>
       <div class="field">
-        <label><i class="tag" style="background:#10b981"></i>长边 b（右侧垂直边）</label>
+        <label><i class="tag" style="background:#10b981"></i>高边高度 b（右侧垂直边）</label>
         <input type="number" id="long" value="10" step="any">
       </div>
       <div class="field">
-        <label><i class="tag" style="background:#f59e0b"></i>高度 h（水平底边）</label>
+        <label><i class="tag" style="background:#f59e0b"></i>宽度 h（水平底边）</label>
         <input type="number" id="height" value="8" step="any">
       </div>
       <div class="field">
         <label>参考边（中间线到哪条边量距离）</label>
         <div class="radio-row">
-          <label><input type="radio" name="ref" value="short" checked><span>到短边</span></label>
-          <label><input type="radio" name="ref" value="long"><span>到长边</span></label>
+          <label><input type="radio" name="ref" value="short" checked><span>到左边宽度</span></label>
+          <label><input type="radio" name="ref" value="long"><span>到右边宽度</span></label>
         </div>
       </div>
       <div class="field">
@@ -183,9 +183,9 @@
     </div>
     <div class="canvas">
       <div class="legend">
-        <span><i style="background:#3b82f6"></i>短边 a</span>
-        <span><i style="background:#10b981"></i>长边 b</span>
-        <span><i style="background:#f59e0b"></i>高 h</span>
+        <span><i style="background:#3b82f6"></i>矮边高度 a</span>
+        <span><i style="background:#10b981"></i>高边高度 b</span>
+        <span><i style="background:#f59e0b"></i>宽度 h</span>
         <span><i style="background:#ef4444"></i>中间线 L</span>
         <span><i style="background:#8b5cf6"></i>距离 d</span>
       </div>
@@ -221,9 +221,9 @@ function calculate(){
     drawDiagram(a,b,h,ref,d,null);
     return;
   }
-  if(h <= 0){ errEl.textContent = '高度 h 必须大于 0。'; }
+  if(h <= 0){ errEl.textContent = '宽度 h 必须大于 0。'; }
   if(d < 0){ errEl.textContent = '距离 d 不能为负数。'; }
-  if(d > h){ errEl.textContent = '距离 d 不能大于高度 h。'; }
+  if(d > h){ errEl.textContent = '距离 d 不能大于宽度 h。'; }
   if(errEl.textContent){
     resEl.textContent = '—';
     hintEl.textContent = '';
@@ -347,8 +347,8 @@ function drawDiagram(a,b,h,ref,d,L){
     svgContent += `<text x="${lx}" y="${(yMidBot+yMidTop)/2}" fill="#b91c1c" font-size="15" font-weight="700" text-anchor="${anchor}" dominant-baseline="middle">L=${(+L).toFixed(8)}</text>`;
   }
   // 短边/长边文字提示
-  svgContent += `<text x="${xLeft-10}" y="${yBase+16}" fill="#6b7280" font-size="11" text-anchor="end">短边(左)</text>`;
-  svgContent += `<text x="${xRight+10}" y="${yBase+16}" fill="#6b7280" font-size="11" text-anchor="start">长边(右)</text>`;
+  svgContent += `<text x="${xLeft-10}" y="${yBase+16}" fill="#6b7280" font-size="11" text-anchor="end">矮边(左)</text>`;
+  svgContent += `<text x="${xRight+10}" y="${yBase+16}" fill="#6b7280" font-size="11" text-anchor="start">高边(右)</text>`;
 
   svg.innerHTML = svgContent;
 }
